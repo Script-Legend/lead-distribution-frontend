@@ -2,17 +2,30 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Field, inputClass } from "@/components/ui/Field";
+import { email as emailRule, firstError, required } from "@/lib/validation";
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [formError, setFormError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  function validate() {
+    const next = {
+      email: firstError(email, [required("Email"), emailRule]) || undefined,
+      password: firstError(password, [required("Password")]) || undefined,
+    };
+    setErrors(next);
+    return !next.email && !next.password;
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError(null);
+    setFormError(null);
+    if (!validate()) return;
     setLoading(true);
     try {
       const res = await fetch("/api/login", {
@@ -22,50 +35,64 @@ export default function LoginPage() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.error || "Login failed");
+        setFormError(data.error || "Login failed");
         return;
       }
       router.replace("/dashboard");
       router.refresh();
     } catch {
-      setError("Network error");
+      setFormError("Network error — please try again");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <main style={{ maxWidth: 360, margin: "10vh auto", padding: 16 }}>
-      <h1 style={{ marginBottom: 4 }}>Admin Login</h1>
-      <p className="muted" style={{ marginTop: 0 }}>Lead Distribution Platform</p>
-      <form className="panel" onSubmit={onSubmit}>
-        <div style={{ marginBottom: 12 }}>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete="username"
-          />
+    <div className="center-page">
+      <div className="auth-card">
+        <div className="auth-head">
+          <div className="brand" style={{ justifyContent: "center", padding: "0 0 8px" }}>
+            <span className="brand-mark">Q</span> Quartz Leads
+          </div>
+          <p className="muted" style={{ margin: 0 }}>Sign in to the admin console</p>
         </div>
-        <div style={{ marginBottom: 16 }}>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="current-password"
-          />
-        </div>
-        {error && <p className="error" style={{ marginTop: 0 }}>{error}</p>}
-        <button type="submit" disabled={loading} style={{ width: "100%" }}>
-          {loading ? "Signing in…" : "Sign in"}
-        </button>
-      </form>
-    </main>
+        <form className="card" onSubmit={onSubmit} noValidate>
+          <div style={{ display: "grid", gap: 16 }}>
+            <Field label="Email" htmlFor="email" error={errors.email}>
+              <input
+                id="email"
+                type="email"
+                className={inputClass(errors.email)}
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((s) => ({ ...s, email: undefined }));
+                }}
+                autoComplete="username"
+                placeholder="you@example.com"
+              />
+            </Field>
+            <Field label="Password" htmlFor="password" error={errors.password}>
+              <input
+                id="password"
+                type="password"
+                className={inputClass(errors.password)}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (errors.password) setErrors((s) => ({ ...s, password: undefined }));
+                }}
+                autoComplete="current-password"
+                placeholder="••••••••"
+              />
+            </Field>
+            {formError && <div className="alert alert-error" style={{ margin: 0 }}>{formError}</div>}
+            <button type="submit" className="btn" disabled={loading} style={{ width: "100%" }}>
+              {loading ? "Signing in…" : "Sign in"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
   );
 }

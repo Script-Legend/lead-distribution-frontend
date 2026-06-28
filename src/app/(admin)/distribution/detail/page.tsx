@@ -20,8 +20,8 @@ export default async function DistributionDetailPage() {
     return (
       <div>
         <Link href="/distribution">← Distribution</Link>
-        <h1>Distribution detail</h1>
-        <p className="error">{error}</p>
+        <div className="page-head"><h1>Distribution detail</h1></div>
+        <div className="alert alert-error">{error}</div>
       </div>
     );
   }
@@ -30,7 +30,7 @@ export default async function DistributionDetailPage() {
     return (
       <div>
         <Link href="/distribution">← Distribution</Link>
-        <h1>Distribution detail</h1>
+        <div className="page-head"><h1>Distribution detail</h1></div>
         <p className="muted">No distribution exists yet.</p>
       </div>
     );
@@ -43,59 +43,63 @@ export default async function DistributionDetailPage() {
   return (
     <div>
       <Link href="/distribution">← Distribution</Link>
-      <h1 style={{ marginBottom: 4 }}>Distribution detail</h1>
-      <p className="muted" style={{ marginTop: 0 }}>
-        Form: <strong>{distribution.form?.name}</strong> · {distribution.brokers.length} brokers
-      </p>
+      <div className="page-head" style={{ marginTop: 8 }}>
+        <h1>Distribution detail</h1>
+        <p className="page-sub">
+          Form: <strong>{distribution.form?.name}</strong> · {distribution.brokers.length} brokers
+        </p>
+      </div>
 
-      <div style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap" }}>
+      <div className="stats" style={{ marginBottom: 20 }}>
         {STATUSES.map((s) => (
-          <div className="panel" key={s} style={{ minWidth: 110, textAlign: "center" }}>
-            <div style={{ fontSize: 28, fontWeight: 700 }}>{counts[s]}</div>
-            <StatusBadge status={s} />
+          <div className="stat" key={s} style={{ textAlign: "center" }}>
+            <div className="stat-value">{counts[s]}</div>
+            <div style={{ marginTop: 6 }}><StatusBadge status={s} /></div>
           </div>
         ))}
       </div>
 
-      <div className="panel">
-        <h3 style={{ marginTop: 0 }}>All leads through this distribution ({distribution.leads.length})</h3>
+      <div className="card">
+        <h3 className="card-title">
+          All leads through this distribution ({distribution.leads.length})
+        </h3>
         {distribution.leads.length === 0 ? (
-          <p className="muted">No leads yet.</p>
+          <p className="empty">No leads yet.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>IP address</th>
-                <th>Broker received</th>
-                <th>Status</th>
-                <th>When</th>
-              </tr>
-            </thead>
-            <tbody>
-              {distribution.leads.map((l) => (
-                <tr key={l.id}>
-                  <td>{l.name}</td>
-                  <td>{l.email}</td>
-                  <td>{l.phone}</td>
-                  <td className="muted">{l.ipAddress}</td>
-                  <td>
-                    {l.broker ? (
-                      <Link href={`/brokers/${l.broker.id}`}>{l.broker.name}</Link>
-                    ) : (
-                      <span className="muted">—</span>
-                    )}
-                  </td>
-                  <td>
-                    <StatusBadge status={l.status} />
-                  </td>
-                  <td className="muted">{new Date(l.createdAt).toLocaleString()}</td>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>IP address</th>
+                  <th>Broker received</th>
+                  <th>Status</th>
+                  <th>When</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {distribution.leads.map((l) => (
+                  <tr key={l.id}>
+                    <td>{l.name}</td>
+                    <td>{l.email}</td>
+                    <td>{l.phone}</td>
+                    <td className="muted">{l.ipAddress}</td>
+                    <td>
+                      {l.broker ? (
+                        <Link href={`/brokers/${l.broker.id}`}>{l.broker.name}</Link>
+                      ) : (
+                        <span className="subtle">—</span>
+                      )}
+                    </td>
+                    <td><StatusBadge status={l.status} /></td>
+                    <td className="muted">{new Date(l.createdAt).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

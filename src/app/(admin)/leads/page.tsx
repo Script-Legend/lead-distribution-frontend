@@ -19,9 +19,11 @@ export default async function LeadsPage() {
 
   return (
     <div>
-      <h1>Leads</h1>
-      <p className="muted">Every submitted lead. Unsent leads can be manually assigned.</p>
-      {error ? <p className="error">{error}</p> : <LeadsTable leads={leads} brokers={brokers} />}
+      <div className="page-head">
+        <h1>Leads</h1>
+        <p className="page-sub">Every submitted lead. Unsent leads can be manually assigned.</p>
+      </div>
+      {error ? <div className="alert alert-error">{error}</div> : <LeadsTable leads={leads} brokers={brokers} />}
     </div>
   );
 }

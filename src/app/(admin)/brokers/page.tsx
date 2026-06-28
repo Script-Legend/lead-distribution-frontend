@@ -15,8 +15,11 @@ export default async function BrokersPage() {
 
   return (
     <div>
-      <h1>Brokers</h1>
-      {error ? <p className="error">{error}</p> : <BrokerManager initialBrokers={brokers} />}
+      <div className="page-head">
+        <h1>Brokers</h1>
+        <p className="page-sub">Create and manage the brokers that receive distributed leads.</p>
+      </div>
+      {error ? <div className="alert alert-error">{error}</div> : <BrokerManager initialBrokers={brokers} />}
     </div>
   );
 }

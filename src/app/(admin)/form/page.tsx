@@ -15,9 +15,11 @@ export default async function FormPage() {
 
   return (
     <div>
-      <h1>Lead Form</h1>
-      <p className="muted">Only one form can be created. It powers the public lead page.</p>
-      {error ? <p className="error">{error}</p> : <FormManager form={form} />}
+      <div className="page-head">
+        <h1>Lead Form</h1>
+        <p className="page-sub">Only one form can be created. It powers the public lead page.</p>
+      </div>
+      {error ? <div className="alert alert-error">{error}</div> : <FormManager form={form} />}
     </div>
   );
 }

@@ -15,8 +15,8 @@ export function LogoutButton() {
   }
 
   return (
-    <button className="secondary" onClick={logout} disabled={loading}>
-      {loading ? "…" : "Log out"}
+    <button className="btn btn-secondary btn-sm" onClick={logout} disabled={loading} style={{ width: "100%" }}>
+      {loading ? "Signing out…" : "Log out"}
     </button>
   );
 }

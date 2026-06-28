@@ -25,8 +25,8 @@ export default async function DashboardPage() {
   if (error) {
     return (
       <div>
-        <h1>Dashboard</h1>
-        <p className="error">{error}</p>
+        <div className="page-head"><h1>Dashboard</h1></div>
+        <div className="alert alert-error">{error}</div>
       </div>
     );
   }
@@ -35,54 +35,51 @@ export default async function DashboardPage() {
     STATUSES.map((s) => [s, leads.filter((l) => l.status === s).length])
   ) as Record<LeadStatus, number>;
 
-  const Card = ({ label, value }: { label: string; value: React.ReactNode }) => (
-    <div className="panel" style={{ minWidth: 130 }}>
-      <div className="muted">{label}</div>
-      <div style={{ fontSize: 30, fontWeight: 700 }}>{value}</div>
-    </div>
-  );
-
   return (
     <div>
-      <h1>Dashboard</h1>
+      <div className="page-head">
+        <h1>Dashboard</h1>
+        <p className="page-sub">Overview of brokers, the lead form, and distribution activity.</p>
+      </div>
 
-      <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 8 }}>
-        <Card label="Brokers" value={brokers.length} />
-        <Card label="Active brokers" value={brokers.filter((b) => b.active).length} />
-        <Card label="Total leads" value={leads.length} />
-        <Card
-          label="Lead form"
-          value={
-            form ? (
-              <Link href="/form" style={{ fontSize: 16 }}>
-                {form.name}
-              </Link>
-            ) : (
-              <span className="muted" style={{ fontSize: 16 }}>none</span>
-            )
-          }
-        />
+      <div className="stats">
+        <div className="stat">
+          <div className="stat-label">Brokers</div>
+          <div className="stat-value">{brokers.length}</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Active brokers</div>
+          <div className="stat-value">{brokers.filter((b) => b.active).length}</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Total leads</div>
+          <div className="stat-value">{leads.length}</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Lead form</div>
+          <div className="stat-value" style={{ fontSize: 18, marginTop: 8 }}>
+            {form ? <Link href="/form">{form.name}</Link> : <span className="subtle">none</span>}
+          </div>
+        </div>
       </div>
 
       <h3 style={{ marginTop: 28 }}>Leads by status</h3>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      <div className="stats">
         {STATUSES.map((s) => (
-          <div className="panel" key={s} style={{ minWidth: 110, textAlign: "center" }}>
-            <div style={{ fontSize: 26, fontWeight: 700 }}>{counts[s]}</div>
-            <StatusBadge status={s} />
+          <div className="stat" key={s}>
+            <div className="stat-value">{counts[s]}</div>
+            <div style={{ marginTop: 6 }}><StatusBadge status={s} /></div>
           </div>
         ))}
       </div>
 
       <h3 style={{ marginTop: 28 }}>Quick links</h3>
-      <div style={{ display: "flex", gap: 16 }}>
+      <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
         <Link href="/brokers">Manage brokers</Link>
         <Link href="/distribution">Distribution</Link>
         <Link href="/leads">Leads</Link>
         {form && (
-          <a href={`/${form.slug}`} target="_blank" rel="noreferrer">
-            Public form ↗
-          </a>
+          <a href={`/${form.slug}`} target="_blank" rel="noreferrer">Public form ↗</a>
         )}
       </div>
     </div>

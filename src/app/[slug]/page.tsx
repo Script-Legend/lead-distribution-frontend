@@ -12,12 +12,16 @@ export default async function PublicFormPage({ params }: { params: { slug: strin
   const form = (await res.json()) as { name: string; slug: string };
 
   return (
-    <main style={{ maxWidth: 460, margin: "8vh auto", padding: 16 }}>
-      <h1 style={{ marginBottom: 4 }}>{form.name}</h1>
-      <p className="muted" style={{ marginTop: 0 }}>
-        Fill in your details and we&apos;ll be in touch.
-      </p>
-      <PublicLeadForm slug={form.slug} />
-    </main>
+    <div className="center-page">
+      <div className="auth-card">
+        <div className="auth-head">
+          <h1>{form.name}</h1>
+          <p className="muted" style={{ margin: 0 }}>
+            Fill in your details and we&apos;ll be in touch.
+          </p>
+        </div>
+        <PublicLeadForm slug={form.slug} />
+      </div>
+    </div>
   );
 }

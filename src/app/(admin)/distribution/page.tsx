@@ -22,13 +22,14 @@ export default async function DistributionPage() {
 
   return (
     <div>
-      <h1>Distribution</h1>
-      <p className="muted">
-        Only one distribution can exist. It is auto-linked to the form and routes leads to
-        brokers by percentage.
-      </p>
+      <div className="page-head">
+        <h1>Distribution</h1>
+        <p className="page-sub">
+          One distribution, auto-linked to the form, routes leads to brokers by percentage.
+        </p>
+      </div>
       {error ? (
-        <p className="error">{error}</p>
+        <div className="alert alert-error">{error}</div>
       ) : (
         <DistributionManager distribution={distribution} brokers={brokers} hasForm={!!form} />
       )}
